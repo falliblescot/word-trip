@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f2027" />
+  <title>Word Trip</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg-top: #10374c;
+      --bg-bot: #1f5c6e;
+      --accent: #ec4899;
+      --tile-empty: rgba(10, 28, 38, 0.72);
+      --tile-text: #ffffff;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: #fff;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 24px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    header {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pill {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .coin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+    #board {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+      flex: 1;
+      justify-content: center;
+    }
+    .word-row {
+      display: flex;
+      gap: 6px;
+    }
+    .tile {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--tile-empty);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .tile.revealed {
+      background: var(--accent);
+      color: var(--tile-text);
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.45);
+      transform: scale(1.04);
+    }
+    .tile.hinted {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    #preview-wrap {
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 6px;
+    }
+    #preview {
+      min-width: 90px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.12s, transform 0.12s;
+    }
+    #preview.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    #status {
+      height: 22px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    #wheel-area {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.62);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      touch-action: none;
+    }
+    #lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .letter-btn {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 1.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      transition: background 0.12s, transform 0.12s;
+    }
+    .letter-btn.active {
+      background: var(--accent);
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.65);
+    }
+    .controls {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .icon-btn {
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 30, 0.82);
+      display: none;
+      place-items: center;
+      padding: 24px;
+      z-index: 10;
+    }
+    #overlay.open { display: grid; }
+    .modal {
+      background: #142f3f;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+    }
+    .modal h2 { margin: 0 0 8px; }
+    .modal p { margin: 0 0 18px; color: #cbd5e1; }
+    .primary-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="pill">Level <span id="level-num">1</span></div>
+    <div class="pill"><span class="coin-dot"></span><span id="coins">100</span></div>
+  </header>
+
+  <main id="board"></main>
+
+  <div id="preview-wrap"><div id="preview"></div></div>
+  <div id="status"></div>
+
+  <div id="wheel-area">
+    <svg id="lines" viewBox="0 0 260 260"></svg>
+  </div>
+
+  <div class="controls">
+    <button class="icon-btn" id="shuffle-btn" type="button">Shuffle</button>
+    <button class="icon-btn" id="hint-btn" type="button">Hint (25)</button>
+  </div>
+
+  <div id="overlay">
+    <div class="modal">
+      <h2 id="modal-title">Level Complete!</h2>
+      <p id="modal-msg">+20 coins</p>
+      <button class="primary-btn" id="next-btn" type="button">Next Level</button>
+    </div>
+  </div>
+
+  <script>
+    const SAVE_KEY = "word-trip-save-v1";
+    const HINT_COST = 25;
+
+    let levels = [];
+    let state = {
+      levelIndex: 0,
+      coins: 100,
+      found: [],
+      bonusFound: [],
+      hints: {} // word -> [letter indices revealed]
+    };
+
+    let currentWheel = [];
+    let selectedIndices = [];
+    let dragging = false;
+
+    const boardEl = document.getElementById("board");
+    const wheelEl = document.getElementById("wheel-area");
+    const linesEl = document.getElementById("lines");
+    const previewEl = document.getElementById("preview");
+    const statusEl = document.getElementById("status");
+    const levelNumEl = document.getElementById("level-num");
+    const coinsEl = document.getElementById("coins");
+    const overlayEl = document.getElementById("overlay");
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (_) {}
+    }
+
+    function persistSave() {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    }
+
+    function flashStatus(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(flashStatus.t);
+      flashStatus.t = setTimeout(() => { statusEl.textContent = ""; }, 1400);
+    }
+
+    function renderBoard(lvl) {
+      boardEl.innerHTML = "";
+      lvl.words.forEach((word) => {
+        const row = document.createElement("div");
+        row.className = "word-row";
+        const isFound = state.found.includes(word);
+        const hintedIdx = state.hints[word] || [];
+        [...word].forEach((ch, idx) => {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          if (isFound) {
+            tile.classList.add("revealed");
+            tile.textContent = ch;
+          } else if (hintedIdx.includes(idx)) {
+            tile.classList.add("hinted");
+            tile.textContent = ch;
+          }
+          row.appendChild(tile);
+        });
+        boardEl.appendChild(row);
+      });
+    }
+
+    function wheelCoords(count, radius = 92, center = 130) {
+      return Array.from({ length: count }, (_, i) => {
+        const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+        return {
+          x: center + radius * Math.cos(angle),
+          y: center + radius * Math.sin(angle),
+        };
+      });
+    }
+
+    function renderWheel() {
+      wheelEl.querySelectorAll(".letter-btn").forEach((el) => el.remove());
+      const coords = wheelCoords(currentWheel.length);
+      currentWheel.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "letter-btn";
+        btn.textContent = ch;
+        btn.dataset.idx = idx;
+        btn.style.left = `${coords[idx].x}px`;
+        btn.style.top = `${coords[idx].y}px`;
+        wheelEl.appendChild(btn);
+      });
+      updateWheelVisuals();
+    }
+
+    function updateWheelVisuals() {
+      const coords = wheelCoords(currentWheel.length);
+      wheelEl.querySelectorAll(".letter-btn").forEach((btn) => {
+        const i = Number(btn.dataset.idx);
+        btn.classList.toggle("active", selectedIndices.includes(i));
+      });
+
+      const word = selectedIndices.map((i) => currentWheel[i]).join("");
+      previewEl.textContent = word;
+      previewEl.classList.toggle("visible", word.length > 0);
+
+      linesEl.innerHTML = "";
+      if (selectedIndices.length > 1) {
+        const pts = selectedIndices.map((i) => `${coords[i].x},${coords[i].y}`).join(" ");
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        poly.setAttribute("points", pts);
+        poly.setAttribute("fill", "none");
+        poly.setAttribute("stroke", "#ec4899");
+        poly.setAttribute("stroke-width", "12");
+        poly.setAttribute("stroke-linecap", "round");
+        poly.setAttribute("stroke-linejoin", "round");
+        linesEl.appendChild(poly);
+      }
+    }
+
+    function submitWord() {
+      const lvl = levels[state.levelIndex];
+      const guess = selectedIndices.map((i) => currentWheel[i]).join("");
+      selectedIndices = [];
+      updateWheelVisuals();
+      if (!guess || guess.length < 3) return;
+
+      if (lvl.words.includes(guess)) {
+        if (state.found.includes(guess)) {
+          flashStatus("Already found!");
+        } else {
+          state.found.push(guess);
+          state.coins += 5;
+          persistSave();
+          renderBoard(lvl);
+          coinsEl.textContent = state.coins;
+          if (state.found.length === lvl.words.length) {
+            state.coins += 20;
+            persistSave();
+            coinsEl.textContent = state.coins;
+            const isLast = state.levelIndex >= levels.length - 1;
+            document.getElementById("modal-title").textContent = isLast
+              ? "All Levels Complete!"
+              : "Level Complete!";
+            document.getElementById("modal-msg").textContent = isLast
+              ? "Check back soon for new word packs!"
+              : "+20 bonus coins";
+            document.getElementById("next-btn").textContent = isLast ? "Play Again" : "Next Level";
+            overlayEl.classList.add("open");
+          }
+        }
+      } else if (lvl.bonus_words && lvl.bonus_words.includes(guess)) {
+        if (state.bonusFound.includes(guess)) {
+          flashStatus("Bonus already found");
+        } else {
+          state.bonusFound.push(guess);
+          state.coins += 10;
+          persistSave();
+          coinsEl.textContent = state.coins;
+          flashStatus(`Bonus word! +10 coins`);
+        }
+      } else {
+        flashStatus("Not in this puzzle");
+      }
+    }
+
+    function hitButtonAtPoint(clientX, clientY) {
+      const el = document.elementFromPoint(clientX, clientY);
+      if (el && el.classList.contains("letter-btn")) {
+        const idx = Number(el.dataset.idx);
+        if (!selectedIndices.includes(idx)) {
+          selectedIndices.push(idx);
+          updateWheelVisuals();
+        }
+      }
+    }
+
+    wheelEl.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      selectedIndices = [];
+      hitButtonAtPoint(e.clientX, e.clientY);
+    });
+    wheelEl.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      hitButtonAtPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      submitWord();
+    });
+
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      for (let i = currentWheel.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentWheel[i], currentWheel[j]] = [currentWheel[j], currentWheel[i]];
+      }
+      renderWheel();
+    });
+
+    document.getElementById("hint-btn").addEventListener("click", () => {
+      if (state.coins < HINT_COST) {
+        flashStatus("Not enough coins");
+        return;
+      }
+      const lvl = levels[state.levelIndex];
+      const unfound = lvl.words.filter((w) => !state.found.includes(w));
+      if (!unfound.length) return;
+      const target = unfound[Math.floor(Math.random() * unfound.length)];
+      const existing = state.hints[target] || [];
+      const openIdx = [...target].map((_, i) => i).filter((i) => !existing.includes(i));
+      if (!openIdx.length) return;
+      const pick = openIdx[Math.floor(Math.random() * openIdx.length)];
+      state.hints[target] = [...existing, pick];
+      state.coins -= HINT_COST;
+      persistSave();
+      coinsEl.textContent = state.coins;
+      renderBoard(lvl);
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      overlayEl.classList.remove("open");
+      if (state.levelIndex >= levels.length - 1) {
+        state.levelIndex = 0;
+      } else {
+        state.levelIndex += 1;
+      }
+      state.found = [];
+      state.bonusFound = [];
+      state.hints = {};
+      persistSave();
+      loadCurrentLevel();
+    });
+
+    function loadCurrentLevel() {
+      if (state.levelIndex >= levels.length) state.levelIndex = 0;
+      const lvl = levels[state.levelIndex];
+      levelNumEl.textContent = lvl.level;
+      coinsEl.textContent = state.coins;
+      currentWheel = [...lvl.wheel];
+      renderBoard(lvl);
+      renderWheel();
+    }
+
+    async function init() {
+      loadSave();
+      try {
+        const resp = await fetch("./levels.json", { cache: "no-store" });
+        const data = await resp.json();
+        levels = data.levels;
+        loadCurrentLevel();
+      } catch (err) {
+        boardEl.textContent = "Could not load levels.json";
+      }
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
