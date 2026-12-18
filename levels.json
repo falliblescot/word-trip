@@ -1,0 +1,1239 @@
+{
+  "version": 1,
+  "count": 50,
+  "levels": [
+    {
+      "level": 1,
+      "base_word": "TACKLE",
+      "wheel": [
+        "L",
+        "A",
+        "E",
+        "K",
+        "T",
+        "C"
+      ],
+      "words": [
+        "KATE",
+        "LACE",
+        "LACK",
+        "LAKE",
+        "TAKE",
+        "TALE",
+        "TACKLE"
+      ],
+      "bonus_words": [
+        "CAKE",
+        "LATE",
+        "TALK"
+      ],
+      "total_possible_matches": 10
+    },
+    {
+      "level": 2,
+      "base_word": "SOLVED",
+      "wheel": [
+        "V",
+        "O",
+        "D",
+        "S",
+        "L",
+        "E"
+      ],
+      "words": [
+        "DOSE",
+        "LOSE",
+        "LOVE",
+        "SOLD",
+        "SOLE",
+        "SOLVE",
+        "SOLVED"
+      ],
+      "bonus_words": [
+        "DOES",
+        "LOVED",
+        "LOVES"
+      ],
+      "total_possible_matches": 10
+    },
+    {
+      "level": 3,
+      "base_word": "NUDIST",
+      "wheel": [
+        "N",
+        "I",
+        "S",
+        "D",
+        "T",
+        "U"
+      ],
+      "words": [
+        "DUST",
+        "NUTS",
+        "STUD",
+        "SUIT",
+        "UNIT",
+        "UNITS",
+        "NUDIST"
+      ],
+      "bonus_words": [
+        "DIST"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 4,
+      "base_word": "TASTE",
+      "wheel": [
+        "E",
+        "T",
+        "S",
+        "A",
+        "T"
+      ],
+      "words": [
+        "EAST",
+        "SEAT",
+        "STAT",
+        "TEST",
+        "STATE",
+        "TASTE"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 5,
+      "base_word": "SEALED",
+      "wheel": [
+        "L",
+        "A",
+        "E",
+        "S",
+        "E",
+        "D"
+      ],
+      "words": [
+        "ADSL",
+        "EASE",
+        "SEAL",
+        "DEALS",
+        "LEADS",
+        "LEASE",
+        "SEALED"
+      ],
+      "bonus_words": [
+        "DALE",
+        "DEAL",
+        "ELSE",
+        "LEAD",
+        "LEEDS",
+        "SALE",
+        "SEED"
+      ],
+      "total_possible_matches": 14
+    },
+    {
+      "level": 6,
+      "base_word": "CONST",
+      "wheel": [
+        "O",
+        "N",
+        "S",
+        "C",
+        "T"
+      ],
+      "words": [
+        "CONS",
+        "COST",
+        "NTSC",
+        "TONS",
+        "CONST"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 7,
+      "base_word": "STONE",
+      "wheel": [
+        "N",
+        "E",
+        "O",
+        "T",
+        "S"
+      ],
+      "words": [
+        "NEST",
+        "ONES",
+        "SENT",
+        "TONS",
+        "NOTES",
+        "STONE",
+        "TONES"
+      ],
+      "bonus_words": [
+        "NOSE",
+        "NOTE",
+        "TONE"
+      ],
+      "total_possible_matches": 10
+    },
+    {
+      "level": 8,
+      "base_word": "GUESTS",
+      "wheel": [
+        "G",
+        "S",
+        "E",
+        "S",
+        "U",
+        "T"
+      ],
+      "words": [
+        "GETS",
+        "SETS",
+        "SUSE",
+        "USES",
+        "GUESS",
+        "GUEST",
+        "GUESTS"
+      ],
+      "bonus_words": [
+        "USGS"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 9,
+      "base_word": "ENTERS",
+      "wheel": [
+        "T",
+        "E",
+        "N",
+        "E",
+        "S",
+        "R"
+      ],
+      "words": [
+        "NEST",
+        "RENT",
+        "SENT",
+        "RESET",
+        "TEENS",
+        "TREES",
+        "ENTERS"
+      ],
+      "bonus_words": [
+        "ENTER",
+        "REST",
+        "SEEN",
+        "TEEN",
+        "TREE"
+      ],
+      "total_possible_matches": 12
+    },
+    {
+      "level": 10,
+      "base_word": "WRITES",
+      "wheel": [
+        "I",
+        "T",
+        "S",
+        "E",
+        "W",
+        "R"
+      ],
+      "words": [
+        "SITE",
+        "TIRE",
+        "WEST",
+        "WIRES",
+        "WRIST",
+        "WRITE",
+        "WRITES"
+      ],
+      "bonus_words": [
+        "REST",
+        "RISE",
+        "TIER",
+        "TIES",
+        "TIRES",
+        "TRIES",
+        "WIRE",
+        "WISE"
+      ],
+      "total_possible_matches": 15
+    },
+    {
+      "level": 11,
+      "base_word": "SCENES",
+      "wheel": [
+        "E",
+        "S",
+        "C",
+        "E",
+        "N",
+        "S"
+      ],
+      "words": [
+        "SEEN",
+        "SEES",
+        "SCENE",
+        "SENSE",
+        "SCENES"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 12,
+      "base_word": "READY",
+      "wheel": [
+        "E",
+        "D",
+        "R",
+        "Y",
+        "A"
+      ],
+      "words": [
+        "DARE",
+        "DEAR",
+        "READ",
+        "YARD",
+        "YEAR",
+        "READY"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 13,
+      "base_word": "FILTER",
+      "wheel": [
+        "T",
+        "I",
+        "E",
+        "R",
+        "L",
+        "F"
+      ],
+      "words": [
+        "FELT",
+        "LIFE",
+        "LIFT",
+        "TIER",
+        "TILE",
+        "TIRE",
+        "FILTER"
+      ],
+      "bonus_words": [
+        "FILE",
+        "FIRE",
+        "LEFT",
+        "LITE"
+      ],
+      "total_possible_matches": 11
+    },
+    {
+      "level": 14,
+      "base_word": "USERS",
+      "wheel": [
+        "S",
+        "E",
+        "U",
+        "S",
+        "R"
+      ],
+      "words": [
+        "SURE",
+        "SUSE",
+        "USER",
+        "USES",
+        "USERS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 15,
+      "base_word": "SLOTS",
+      "wheel": [
+        "S",
+        "O",
+        "T",
+        "S",
+        "L"
+      ],
+      "words": [
+        "LOSS",
+        "LOST",
+        "LOTS",
+        "SLOT",
+        "SLOTS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 16,
+      "base_word": "FACTS",
+      "wheel": [
+        "F",
+        "C",
+        "S",
+        "T",
+        "A"
+      ],
+      "words": [
+        "ACTS",
+        "CAST",
+        "CATS",
+        "FACT",
+        "FAST",
+        "FACTS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 17,
+      "base_word": "ARTIST",
+      "wheel": [
+        "S",
+        "A",
+        "T",
+        "I",
+        "R",
+        "T"
+      ],
+      "words": [
+        "ARTS",
+        "RATS",
+        "STAR",
+        "STAT",
+        "START",
+        "ARTIST"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 18,
+      "base_word": "ALLOWS",
+      "wheel": [
+        "A",
+        "S",
+        "L",
+        "L",
+        "O",
+        "W"
+      ],
+      "words": [
+        "LAWS",
+        "LOWS",
+        "SLOW",
+        "WALL",
+        "ALLOW",
+        "WALLS",
+        "ALLOWS"
+      ],
+      "bonus_words": [
+        "ALSO",
+        "LAOS"
+      ],
+      "total_possible_matches": 9
+    },
+    {
+      "level": 19,
+      "base_word": "EPSON",
+      "wheel": [
+        "E",
+        "S",
+        "O",
+        "P",
+        "N"
+      ],
+      "words": [
+        "ESPN",
+        "ONES",
+        "OPEN",
+        "PENS",
+        "POSE",
+        "EPSON",
+        "OPENS"
+      ],
+      "bonus_words": [
+        "NOSE"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 20,
+      "base_word": "LANDS",
+      "wheel": [
+        "A",
+        "L",
+        "S",
+        "D",
+        "N"
+      ],
+      "words": [
+        "ADSL",
+        "DANS",
+        "LAND",
+        "SAND",
+        "LANDS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 21,
+      "base_word": "SENIOR",
+      "wheel": [
+        "I",
+        "S",
+        "N",
+        "R",
+        "E",
+        "O"
+      ],
+      "words": [
+        "NOSE",
+        "ONES",
+        "RENO",
+        "RISE",
+        "ROSE",
+        "NOISE",
+        "SENIOR"
+      ],
+      "bonus_words": [
+        "IRON"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 22,
+      "base_word": "LIKELY",
+      "wheel": [
+        "Y",
+        "L",
+        "I",
+        "L",
+        "K",
+        "E"
+      ],
+      "words": [
+        "KILL",
+        "KYLE",
+        "LIKE",
+        "KELLY",
+        "LIKELY"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 23,
+      "base_word": "CHANGE",
+      "wheel": [
+        "A",
+        "H",
+        "C",
+        "G",
+        "N",
+        "E"
+      ],
+      "words": [
+        "ACNE",
+        "CAGE",
+        "CHAN",
+        "CHEN",
+        "EACH",
+        "HANG",
+        "CHANGE"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 24,
+      "base_word": "COVERS",
+      "wheel": [
+        "O",
+        "S",
+        "E",
+        "V",
+        "C",
+        "R"
+      ],
+      "words": [
+        "CORE",
+        "COVE",
+        "OVER",
+        "ROSE",
+        "COVER",
+        "SCORE",
+        "COVERS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 25,
+      "base_word": "WATSON",
+      "wheel": [
+        "N",
+        "W",
+        "A",
+        "T",
+        "S",
+        "O"
+      ],
+      "words": [
+        "NATO",
+        "OWNS",
+        "SNOW",
+        "STAN",
+        "WANT",
+        "TOWNS",
+        "WATSON"
+      ],
+      "bonus_words": [
+        "TONS",
+        "TOWN",
+        "WANTS"
+      ],
+      "total_possible_matches": 10
+    },
+    {
+      "level": 26,
+      "base_word": "POSTS",
+      "wheel": [
+        "P",
+        "S",
+        "O",
+        "S",
+        "T"
+      ],
+      "words": [
+        "POST",
+        "SPOT",
+        "STOP",
+        "TOPS",
+        "POSTS",
+        "SPOTS",
+        "STOPS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 27,
+      "base_word": "STORED",
+      "wheel": [
+        "E",
+        "O",
+        "R",
+        "T",
+        "D",
+        "S"
+      ],
+      "words": [
+        "DOES",
+        "DOSE",
+        "REST",
+        "ROSE",
+        "STORE",
+        "SORTED",
+        "STORED"
+      ],
+      "bonus_words": [
+        "SORT",
+        "TREO"
+      ],
+      "total_possible_matches": 9
+    },
+    {
+      "level": 28,
+      "base_word": "SAVING",
+      "wheel": [
+        "N",
+        "G",
+        "A",
+        "S",
+        "I",
+        "V"
+      ],
+      "words": [
+        "ASIN",
+        "GAIN",
+        "SIGN",
+        "SING",
+        "VISA",
+        "GAINS",
+        "SAVING"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 29,
+      "base_word": "MODEM",
+      "wheel": [
+        "D",
+        "O",
+        "E",
+        "M",
+        "M"
+      ],
+      "words": [
+        "DEMO",
+        "DOME",
+        "MEMO",
+        "MODE",
+        "MODEM"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 30,
+      "base_word": "BRIDGE",
+      "wheel": [
+        "B",
+        "I",
+        "D",
+        "E",
+        "R",
+        "G"
+      ],
+      "words": [
+        "BIRD",
+        "GRID",
+        "REID",
+        "RIDE",
+        "BRIDE",
+        "RIDGE",
+        "BRIDGE"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 31,
+      "base_word": "GAINED",
+      "wheel": [
+        "D",
+        "I",
+        "G",
+        "E",
+        "N",
+        "A"
+      ],
+      "words": [
+        "AGED",
+        "DEAN",
+        "GAIN",
+        "IDEA",
+        "DIANE",
+        "GAINED"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 32,
+      "base_word": "BARELY",
+      "wheel": [
+        "Y",
+        "R",
+        "E",
+        "A",
+        "B",
+        "L"
+      ],
+      "words": [
+        "ABLE",
+        "EBAY",
+        "REAL",
+        "RELY",
+        "YALE",
+        "EARLY",
+        "BARELY"
+      ],
+      "bonus_words": [
+        "BARE",
+        "BEAR",
+        "EARL",
+        "LAYER",
+        "RELAY",
+        "YEAR"
+      ],
+      "total_possible_matches": 13
+    },
+    {
+      "level": 33,
+      "base_word": "EMAILS",
+      "wheel": [
+        "S",
+        "E",
+        "L",
+        "I",
+        "M",
+        "A"
+      ],
+      "words": [
+        "AIMS",
+        "LIME",
+        "MALI",
+        "MESA",
+        "EMAIL",
+        "SMILE",
+        "EMAILS"
+      ],
+      "bonus_words": [
+        "ISLAM",
+        "ISLE",
+        "LIES",
+        "LISA",
+        "MAIL",
+        "MAILS",
+        "MALE",
+        "MALES",
+        "MEAL",
+        "MEALS",
+        "MILE",
+        "MILES",
+        "MSIE",
+        "SAIL",
+        "SALE",
+        "SALEM",
+        "SAME",
+        "SEAL",
+        "SEMI",
+        "SLIM"
+      ],
+      "total_possible_matches": 27
+    },
+    {
+      "level": 34,
+      "base_word": "IMPOSE",
+      "wheel": [
+        "O",
+        "I",
+        "P",
+        "M",
+        "S",
+        "E"
+      ],
+      "words": [
+        "MSIE",
+        "POEM",
+        "POSE",
+        "SEMI",
+        "SOME",
+        "POEMS",
+        "IMPOSE"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 35,
+      "base_word": "LEADER",
+      "wheel": [
+        "L",
+        "A",
+        "R",
+        "E",
+        "D",
+        "E"
+      ],
+      "words": [
+        "DALE",
+        "DEAL",
+        "READ",
+        "REAL",
+        "REED",
+        "ELDER",
+        "LEADER"
+      ],
+      "bonus_words": [
+        "DARE",
+        "DEALER",
+        "DEAR",
+        "DEER",
+        "EARL",
+        "LEAD",
+        "REEL"
+      ],
+      "total_possible_matches": 14
+    },
+    {
+      "level": 36,
+      "base_word": "HOMES",
+      "wheel": [
+        "M",
+        "O",
+        "E",
+        "S",
+        "H"
+      ],
+      "words": [
+        "HOME",
+        "HOSE",
+        "MESH",
+        "SHOE",
+        "SOME",
+        "HOMES"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 37,
+      "base_word": "VALVES",
+      "wheel": [
+        "S",
+        "V",
+        "L",
+        "E",
+        "V",
+        "A"
+      ],
+      "words": [
+        "EVAL",
+        "SALE",
+        "SAVE",
+        "SEAL",
+        "SLAVE",
+        "VALVE",
+        "VALVES"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 38,
+      "base_word": "SWING",
+      "wheel": [
+        "N",
+        "W",
+        "I",
+        "S",
+        "G"
+      ],
+      "words": [
+        "SIGN",
+        "SING",
+        "WING",
+        "WINS",
+        "SWING",
+        "WINGS"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 39,
+      "base_word": "LADEN",
+      "wheel": [
+        "E",
+        "N",
+        "A",
+        "L",
+        "D"
+      ],
+      "words": [
+        "DALE",
+        "DEAL",
+        "LAND",
+        "LANE",
+        "LEAD",
+        "LEAN",
+        "LADEN"
+      ],
+      "bonus_words": [
+        "DEAN"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 40,
+      "base_word": "SAFELY",
+      "wheel": [
+        "S",
+        "A",
+        "E",
+        "F",
+        "L",
+        "Y"
+      ],
+      "words": [
+        "EASY",
+        "SAFE",
+        "SALE",
+        "SELF",
+        "YALE",
+        "FALSE",
+        "SAFELY"
+      ],
+      "bonus_words": [
+        "LEAF",
+        "SEAL"
+      ],
+      "total_possible_matches": 9
+    },
+    {
+      "level": 41,
+      "base_word": "BOUGHT",
+      "wheel": [
+        "T",
+        "O",
+        "G",
+        "U",
+        "H",
+        "B"
+      ],
+      "words": [
+        "BOTH",
+        "HUGO",
+        "THOU",
+        "OUGHT",
+        "TOUGH",
+        "BOUGHT"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 42,
+      "base_word": "HONEST",
+      "wheel": [
+        "N",
+        "E",
+        "H",
+        "S",
+        "O",
+        "T"
+      ],
+      "words": [
+        "HOSE",
+        "NOTE",
+        "SHOE",
+        "THEN",
+        "NOTES",
+        "STONE",
+        "HONEST"
+      ],
+      "bonus_words": [
+        "HOST",
+        "NEST",
+        "NOSE",
+        "ONES",
+        "SENT",
+        "SHOT",
+        "THOSE",
+        "TONE",
+        "TONES",
+        "TONS"
+      ],
+      "total_possible_matches": 17
+    },
+    {
+      "level": 43,
+      "base_word": "OPTION",
+      "wheel": [
+        "O",
+        "O",
+        "N",
+        "T",
+        "P",
+        "I"
+      ],
+      "words": [
+        "INTO",
+        "ONTO",
+        "TION",
+        "POINT",
+        "OPTION"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 5
+    },
+    {
+      "level": 44,
+      "base_word": "HARDER",
+      "wheel": [
+        "E",
+        "A",
+        "H",
+        "R",
+        "D",
+        "R"
+      ],
+      "words": [
+        "DARE",
+        "HARD",
+        "HEAD",
+        "READ",
+        "REAR",
+        "HEARD",
+        "HARDER"
+      ],
+      "bonus_words": [
+        "DEAR",
+        "HEAR",
+        "RARE"
+      ],
+      "total_possible_matches": 10
+    },
+    {
+      "level": 45,
+      "base_word": "FALSE",
+      "wheel": [
+        "F",
+        "S",
+        "A",
+        "E",
+        "L"
+      ],
+      "words": [
+        "LEAF",
+        "SAFE",
+        "SALE",
+        "SEAL",
+        "SELF",
+        "FALSE"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 46,
+      "base_word": "KINASE",
+      "wheel": [
+        "I",
+        "N",
+        "S",
+        "A",
+        "E",
+        "K"
+      ],
+      "words": [
+        "ASIN",
+        "NIKE",
+        "SAKE",
+        "SEAN",
+        "SKIN",
+        "SNAKE",
+        "KINASE"
+      ],
+      "bonus_words": [
+        "SINK"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 47,
+      "base_word": "TRADE",
+      "wheel": [
+        "T",
+        "D",
+        "A",
+        "E",
+        "R"
+      ],
+      "words": [
+        "DARE",
+        "DATE",
+        "DEAR",
+        "RATE",
+        "READ",
+        "RATED",
+        "TRADE"
+      ],
+      "bonus_words": [
+        "TEAR"
+      ],
+      "total_possible_matches": 8
+    },
+    {
+      "level": 48,
+      "base_word": "LOADED",
+      "wheel": [
+        "O",
+        "E",
+        "D",
+        "D",
+        "L",
+        "A"
+      ],
+      "words": [
+        "DALE",
+        "DEAD",
+        "DEAL",
+        "LEAD",
+        "LOAD",
+        "LOADED"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 6
+    },
+    {
+      "level": 49,
+      "base_word": "SWITCH",
+      "wheel": [
+        "W",
+        "I",
+        "H",
+        "C",
+        "S",
+        "T"
+      ],
+      "words": [
+        "HIST",
+        "HITS",
+        "THIS",
+        "WISH",
+        "WITH",
+        "WITCH",
+        "SWITCH"
+      ],
+      "bonus_words": [],
+      "total_possible_matches": 7
+    },
+    {
+      "level": 50,
+      "base_word": "MAGNET",
+      "wheel": [
+        "G",
+        "E",
+        "T",
+        "A",
+        "M",
+        "N"
+      ],
+      "words": [
+        "MATE",
+        "MEAT",
+        "MEGA",
+        "META",
+        "AGENT",
+        "MEANT",
+        "MAGNET"
+      ],
+      "bonus_words": [
+        "GAME",
+        "GATE",
+        "MEAN",
+        "MENT",
+        "NAME",
+        "TEAM"
+      ],
+      "total_possible_matches": 13
+    }
+  ]
+}
