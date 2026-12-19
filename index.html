@@ -11,6 +11,7 @@
       --bg-top: #10374c;
       --bg-bot: #1f5c6e;
       --accent: #ec4899;
+      --done: #10b981;
       --tile-empty: rgba(10, 28, 38, 0.72);
       --tile-text: #ffffff;
       --gold: #fbbf24;
@@ -36,6 +37,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
     .pill {
       background: rgba(0, 0, 0, 0.35);
@@ -44,10 +46,15 @@
       padding: 6px 14px;
       font-weight: 700;
       font-size: 0.95rem;
+      color: #fff;
       display: flex;
       align-items: center;
       gap: 6px;
     }
+    button.pill {
+      cursor: pointer;
+    }
+    button.pill:active { transform: scale(0.96); }
     .coin-dot {
       width: 14px;
       height: 14px;
@@ -177,23 +184,25 @@
       cursor: pointer;
     }
     .icon-btn:active { transform: scale(0.96); }
-    #overlay {
+
+    /* Shared overlays */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 20, 30, 0.82);
+      background: rgba(10, 20, 30, 0.86);
       display: none;
       place-items: center;
-      padding: 24px;
+      padding: 20px;
       z-index: 10;
     }
-    #overlay.open { display: grid; }
+    .overlay.open { display: grid; }
     .modal {
       background: #142f3f;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
-      padding: 26px;
+      padding: 24px;
       text-align: center;
-      max-width: 320px;
+      max-width: 340px;
       width: 100%;
     }
     .modal h2 { margin: 0 0 8px; }
@@ -208,10 +217,97 @@
       font-weight: 800;
       cursor: pointer;
     }
+
+    /* Level Select Modal */
+    .level-modal {
+      background: #142f3f;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 380px;
+      max-height: 80dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .level-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .level-modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #level-list {
+      overflow-y: auto;
+      padding: 12px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .level-item {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+    .level-item.current {
+      border-color: var(--accent);
+      background: rgba(236, 72, 153, 0.14);
+    }
+    .level-item:active { transform: scale(0.99); }
+    .level-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .level-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .level-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+    .badge.done {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
   </style>
 </head>
 <body>
   <header>
+    <button class="pill" id="levels-btn" type="button">Levels</button>
     <div class="pill">Level <span id="level-num">1</span></div>
     <div class="pill"><span class="coin-dot"></span><span id="coins">100</span></div>
   </header>
@@ -230,11 +326,23 @@
     <button class="icon-btn" id="hint-btn" type="button">Hint (25)</button>
   </div>
 
-  <div id="overlay">
+  <!-- Level Complete Modal -->
+  <div id="overlay" class="overlay">
     <div class="modal">
       <h2 id="modal-title">Level Complete!</h2>
       <p id="modal-msg">+20 coins</p>
       <button class="primary-btn" id="next-btn" type="button">Next Level</button>
+    </div>
+  </div>
+
+  <!-- Level Select Modal -->
+  <div id="level-select-overlay" class="overlay">
+    <div class="level-modal">
+      <div class="level-modal-header">
+        <h2>Select Level</h2>
+        <button class="close-btn" id="close-levels-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="level-list"></div>
     </div>
   </div>
 
@@ -248,7 +356,8 @@
       coins: 100,
       found: [],
       bonusFound: [],
-      hints: {} // word -> [letter indices revealed]
+      hints: {},
+      completed: [] // array of completed level numbers (e.g. [1, 2, 5])
     };
 
     let currentWheel = [];
@@ -263,11 +372,20 @@
     const levelNumEl = document.getElementById("level-num");
     const coinsEl = document.getElementById("coins");
     const overlayEl = document.getElementById("overlay");
+    const levelSelectOverlay = document.getElementById("level-select-overlay");
+    const levelListEl = document.getElementById("level-list");
 
     function loadSave() {
       try {
         const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            completed: Array.isArray(parsed.completed) ? parsed.completed : []
+          };
+        }
       } catch (_) {}
     }
 
@@ -372,6 +490,9 @@
           renderBoard(lvl);
           coinsEl.textContent = state.coins;
           if (state.found.length === lvl.words.length) {
+            if (!state.completed.includes(lvl.level)) {
+              state.completed.push(lvl.level);
+            }
             state.coins += 20;
             persistSave();
             coinsEl.textContent = state.coins;
@@ -394,11 +515,44 @@
           state.coins += 10;
           persistSave();
           coinsEl.textContent = state.coins;
-          flashStatus(`Bonus word! +10 coins`);
+          flashStatus("Bonus word! +10 coins");
         }
       } else {
         flashStatus("Not in this puzzle");
       }
+    }
+
+    function renderLevelList() {
+      levelListEl.innerHTML = "";
+      levels.forEach((lvl, idx) => {
+        const isDone = state.completed.includes(lvl.level);
+        const isCurrent = idx === state.levelIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "level-item";
+        if (isCurrent) btn.classList.add("current");
+
+        btn.innerHTML = `
+          <div class="level-meta">
+            <span class="level-title">Level ${lvl.level}</span>
+            <span class="level-sub">${lvl.wheel.length} letters · ${lvl.words.length} words</span>
+          </div>
+          <span class="badge ${isDone ? "done" : ""}">${isDone ? "Completed" : (isCurrent ? "Current" : "Play")}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          state.levelIndex = idx;
+          state.found = [];
+          state.bonusFound = [];
+          state.hints = {};
+          persistSave();
+          loadCurrentLevel();
+          levelSelectOverlay.classList.remove("open");
+        });
+
+        levelListEl.appendChild(btn);
+      });
     }
 
     function hitButtonAtPoint(clientX, clientY) {
@@ -425,6 +579,19 @@
       if (!dragging) return;
       dragging = false;
       submitWord();
+    });
+
+    document.getElementById("levels-btn").addEventListener("click", () => {
+      renderLevelList();
+      levelSelectOverlay.classList.add("open");
+    });
+    document.getElementById("close-levels-btn").addEventListener("click", () => {
+      levelSelectOverlay.classList.remove("open");
+    });
+    levelSelectOverlay.addEventListener("click", (e) => {
+      if (e.target === levelSelectOverlay) {
+        levelSelectOverlay.classList.remove("open");
+      }
     });
 
     document.getElementById("shuffle-btn").addEventListener("click", () => {
