@@ -1,0 +1,17 @@
+﻿{
+  "name": "word-trip",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SAVES",
+      "id": "YOUR_KV_NAMESPACE_ID"
+    }
+  ]
+}
